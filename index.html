@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oussama Manai, Engineer</title>
+<meta name="description" content="Oussama Manai, renewable energy engineering student at MedTech Tunis: wind-to-hydrogen at STEG, two Best Student Project awards, drones, bioenergy and leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working engineer's portfolio, direct and confident, every claim backed by a photo or a number
+   IDEA: the site safety vest: white field, black type, one hard-hat orange that marks what matters
+   PICTURE: Oussama in his hard hat, full height in the hero; a project index whose rows reveal their photo
+   COLOUR and TYPE: white and stone grey, ink black, safety orange; Archivo expanded for display, Inter for text
+   LAYOUT: poster hero, number band, interactive project index with case-study overlays, field reel, 3D lab, roles, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--soft:light-dark(#f3f2ef,#1b1e21);--ink:light-dark(#111317,#f1f2f3);--mut:light-dark(#5a5f66,#a7adb4);
+--line:light-dark(#e3e1dc,#2b3035);--or:#ff5a1f;--orD:light-dark(#d9430f,#ff7a47);--card:light-dark(#ffffff,#181b1e);--sea:#0e5e6f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;font-stretch:118%;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 12px;max-width:64ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:58ch}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.head .lead{margin:0}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;transition:transform .15s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn.o{background:var(--or);border-color:var(--or);color:#111}
+.btn.o:hover{background:#ff7340}
+.btn .ar{transition:translate .2s}.btn:hover .ar{translate:4px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.pill.o{background:var(--or);color:#111}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:66px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Archivo,sans-serif;font-stretch:118%;margin-right:auto}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--or)}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:99px;color:var(--mut);transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--soft)}
+.ncta{min-height:44px;padding:0 18px;font-size:15px}
+.li{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:background .2s}.li:hover{background:var(--soft)}.li svg{width:24px;height:24px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);padding-top:66px}
+.hero-l{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,64px) max(4vw,18px) clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(52px,9.2vw,150px);font-weight:900;font-stretch:108%;letter-spacing:-.03em;line-height:.9;max-width:100%}
+@media(max-width:980px){.hero h1{font-size:clamp(52px,15vw,120px)}}
+.hero h1>span{display:block}
+.hero h1 .o{color:var(--or)}
+.hero .role{font:600 clamp(20px,2vw,26px)/1.25 Archivo,sans-serif;font-stretch:110%;max-width:24ch;margin:28px 0 8px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-r{position:relative;overflow:hidden;background:var(--or)}
+.hero-r img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.hero-r .stamp{position:absolute;left:18px;bottom:18px;background:#111;color:#fff;border-radius:14px;padding:14px 16px;max-width:260px}
+.stamp b{display:block;font:800 30px Archivo,sans-serif;font-stretch:118%;color:var(--or);line-height:1}
+.stamp span{font-size:14px;color:#d4d6d9}
+[data-in]{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+[data-in="2"]{animation-delay:.08s}[data-in="3"]{animation-delay:.16s}[data-in="4"]{animation-delay:.26s}[data-in="5"]{animation-delay:.36s}
+.hero-r[data-in]{animation-name:reveal;animation-duration:1.1s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* ticker */
+.ticker{background:#111;color:#fff;overflow:hidden;border-block:1px solid #111}
+.tk{display:flex;gap:44px;width:max-content;padding:18px 0;animation:tick 38s linear infinite;font:700 clamp(18px,2vw,24px) Archivo,sans-serif;font-stretch:118%}
+.tk span{display:inline-flex;align-items:center;gap:44px;white-space:nowrap}.tk span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--or)}
+.ticker.paused .tk{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tk-btn{position:absolute;right:12px;top:50%!important;translate:0 -50%;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #444;background:#111;color:#fff;font-size:13px}
+.ticker-wrap{position:relative}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.num{padding:26px 22px 8px 0;border-right:1px solid var(--line);overflow:hidden}.num:last-child{border-right:0}
+.num:not(:first-child){padding-left:22px}
+.num b{display:block;font:900 clamp(38px,4.6vw,66px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.03em;white-space:nowrap}
+.num b.sm{font-size:clamp(32px,3.6vw,52px);padding-top:.12em}
+.num b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:4px;color:var(--mut)}
+.num b em{font-style:normal;color:var(--or)}
+.num>span{display:block;color:var(--mut);margin-top:10px;font-size:15px;max-width:24ch}
+
+/* project index */
+.index{background:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:500;transition:all .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.row{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.row[hidden]{display:none}
+.row button{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 170px 48px;gap:20px;align-items:center;text-align:left;background:none;border:0;padding:26px 6px;transition:padding .25s,background .25s}
+.row button:hover{padding-left:20px;background:var(--card)}
+.row .t{font:800 clamp(24px,3vw,40px)/1.05 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.01em}
+.row .c{color:var(--mut);font-size:15px}
+.row .y{font-weight:600;font-size:14.5px;line-height:1.3;font-variant-numeric:tabular-nums}
+.row .go{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .2s,color .2s,rotate .25s}
+.row button:hover .go{background:var(--or);border-color:var(--or);color:#111;rotate:-45deg}
+.row .aw{display:inline-block;margin-left:10px;vertical-align:middle;font:600 12px Inter,sans-serif;background:var(--or);color:#111;border-radius:99px;padding:3px 9px;letter-spacing:0}
+.row .th{display:none}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;pointer-events:none;z-index:25;opacity:0;scale:.85;transition:opacity .2s,scale .25s;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.peek.on{opacity:1;scale:1}.peek img{width:100%;height:100%;object-fit:cover}
+
+/* case overlay */
+#case{border:0;padding:0;width:min(1100px,100vw);max-width:100vw;height:100svh;max-height:100svh;margin:0 0 0 auto;background:var(--bg);color:var(--ink);overflow:auto}
+#case::backdrop{background:rgba(10,12,14,.55);backdrop-filter:blur(3px)}
+#case[open]{animation:slide .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{transform:translateX(60px);opacity:0}}
+.cbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px max(3vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.cbar .sp{margin-right:auto;font-weight:600;color:var(--mut);font-size:14px}
+.ibtn{min-height:44px;min-width:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.ibtn:hover{border-color:var(--ink)}
+.cbody{padding:clamp(24px,4vw,48px) max(3vw,16px) 64px}
+.cbody h2{font-size:clamp(32px,4.4vw,56px);margin:12px 0 16px}
+.cfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:24px 0}
+.cfacts div{background:var(--soft);border-radius:14px;padding:16px}
+.cfacts b{display:block;font:800 26px Archivo,sans-serif;font-stretch:118%;line-height:1.05}
+.cfacts span{font-size:14px;color:var(--mut)}
+.cgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:26px}
+.cgrid .ph{grid-column:span 2;aspect-ratio:4/3}.cgrid .ph.w{grid-column:span 4}.cgrid .ph.f{grid-column:span 6;aspect-ratio:16/8}.cgrid .ph.c{background:#fff}.cgrid .ph.c img{object-fit:contain}
+.cgrid video{width:100%;height:100%;object-fit:cover;display:block;background:#111}
+.ccols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;margin-top:10px}
+.ccols ul{margin:0;padding-left:20px}.ccols li{margin:6px 0}
+.ccols h3{font-size:18px;margin-bottom:10px}
+
+/* photos */
+.ph{position:relative;overflow:hidden;border-radius:14px;background:var(--soft);margin:0;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.03)}
+
+/* field reel */
+.reel-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(4vw,18px) 18px;scrollbar-width:thin;scroll-padding-left:max(4vw,18px)}
+.reel .ph{flex:none;scroll-snap-align:start;height:clamp(300px,42vw,520px)}
+.reel .ph img{width:auto;height:100%;max-width:none}
+.reel .ph[hidden]{display:none}
+.reel-ctl{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);font-size:20px}
+.rbtn:hover{background:var(--or);border-color:var(--or);color:#111}
+.chapter{margin:0 0 22px}
+.chapter p{color:var(--mut);margin:0}
+
+/* 3d lab */
+.lab{background:var(--soft)}
+.lab .chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#111}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#e7eef2,#fbfcfc);aspect-ratio:16/10;min-height:440px}
+#lab3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}#lab3d:active{cursor:grabbing}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;translate:-50% -130%;white-space:nowrap;font:600 13px Inter,sans-serif;color:#111;background:#fff;border:1px solid #d9dde0;border-radius:99px;padding:6px 11px;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);cursor:pointer;transition:background .2s,color .2s}
+.tag::after{content:"";position:absolute;left:50%;bottom:-7px;width:2px;height:7px;background:#111;opacity:.45}
+.tag:hover,.tag.on{background:var(--or);border-color:var(--or)}
+.tag.off{opacity:0;pointer-events:none}
+.stage-ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.sbtn{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #d9dde0;background:#fff;color:#111;font-weight:600;font-size:14px}
+.stage-fallback{position:absolute;inset:auto 0 50% 0;text-align:center;color:#111}
+.lab-info{background:var(--card);border-radius:18px;padding:24px;border:1px solid var(--line)}
+.lab-info h3{font-size:24px;margin-bottom:8px}.lab-info .sub{color:var(--mut)}
+.lab-info .part{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.lab-info .part b{display:block;color:var(--or);font:700 18px Archivo,sans-serif;font-stretch:115%;margin-bottom:4px}
+.lab-info .part b{color:var(--orD)}.lab-info .part p{margin:0}
+.lab-info .hint{color:var(--mut);font-size:14px;margin-top:14px}
+
+/* roles */
+.roles{display:grid;gap:clamp(48px,6vw,88px)}
+.rl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.rl.rv .rt{order:2}
+.rt h3{font-size:clamp(28px,3.2vw,42px);font-weight:800;margin:12px 0 4px}
+.rt .org{font-weight:600;color:var(--mut);margin-bottom:14px}
+.rt ul{list-style:none;padding:0;margin:16px 0 0}
+.rt li{padding:10px 0 10px 24px;border-top:1px solid var(--line);position:relative}
+.rt li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--or)}
+.rp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(110px,11vw,180px);gap:10px}
+.rp .big{grid-column:span 2;grid-row:span 2}.rp .wide{grid-column:span 3;grid-row:span 2}.rp .wide img{object-position:50% 30%}
+.rp video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* recognition */
+.rec{background:var(--soft)}
+.recg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rc{background:var(--card);border-radius:18px;padding:26px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:transform .15s}
+.rc:hover{transform:translateY(-2px)}
+.rc b{font:900 46px/1 Archivo,sans-serif;font-stretch:125%;color:var(--or)}
+.rc .when{font-size:14px;font-weight:600;color:var(--mut);margin-top:-4px}
+.rc h3{font-size:20px}.rc p{color:var(--mut);margin:0;font-size:15.5px}
+.tv{grid-column:span 2;border-radius:18px;overflow:hidden;background:#0c1c3c}
+.tv video{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.langs{display:grid;gap:14px;margin-top:6px}
+.lg div{display:flex;justify-content:space-between;font-weight:600}.lg small{color:var(--mut);font-weight:500}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--or);border-radius:99px;transition:width 1.2s ease}
+
+/* certificates */
+.ccount{color:var(--mut);font-size:15px;margin:-6px 0 18px}
+.certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cert{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;transition:transform .15s,border-color .2s}
+.cert:hover{transform:translateY(-2px);border-color:var(--ink)}
+.cert[hidden]{display:none}
+.cert .d{font:800 15px/1.2 Archivo,sans-serif;font-stretch:112%}
+.cert .d b{display:block;font-size:30px;font-weight:900;color:var(--or);font-stretch:118%;line-height:1}
+.cert h3{font-size:18px;line-height:1.2;margin-bottom:6px}
+.cert .is{font-style:italic;color:var(--ink);margin:0}
+.cert .pl{color:var(--mut);font-size:14.5px;margin:2px 0 0}
+.cert .nt{font-size:14.5px;color:var(--mut);margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.cert .tg{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft)}
+@media(max-width:820px){.certs{grid-template-columns:minmax(0,1fr)}.cert{grid-template-columns:70px minmax(0,1fr);gap:14px;padding:18px}.cert .d b{font-size:24px}}
+/* contact */
+.contact{background:var(--or);color:#111}
+.contact h2{font-size:clamp(48px,9vw,140px);font-weight:900;font-stretch:125%;letter-spacing:-.035em;line-height:.95;margin-bottom:28px}
+.contact .lead{color:#2a1408}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.mail{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:99px;padding:8px 8px 8px 22px;font-weight:600}
+.mail button{min-height:40px;border:0;border-radius:99px;background:var(--or);color:#111;font-weight:700;padding:0 16px}
+.contact .btn{border-color:#111;color:#111}
+footer{background:var(--or);color:#2a1408;padding:0 0 28px;font-size:14px}
+
+/* dialogs */
+#cv,#lb{border:0;padding:0;background:transparent}
+#cv{max-width:min(860px,94vw);max-height:92vh;overflow:auto;border-radius:16px;background:#fff}
+#cv::backdrop,#lb::backdrop{background:rgba(10,12,14,.88)}
+.cvbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 10px 20px;background:#fff;color:#111;border-bottom:1px solid #e3e1dc}
+#cv img{width:100%;height:auto}
+#lb{width:100vw;height:100vh;max-width:100vw;max-height:100vh;overflow:hidden}
+#lb img{position:absolute;inset:60px 72px 72px;margin:auto;max-width:calc(100% - 144px);max-height:calc(100% - 132px);object-fit:contain;border-radius:8px}
+.lbx,.lbn{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:48px;height:48px;font-size:28px;line-height:1}
+.lbx{top:12px;right:14px}.lbn{top:50%;translate:0 -50%}.prev{left:12px}.next{right:12px}
+.lbcap{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#d4d6d9;margin:0 auto;padding:0 20px;font-size:15px}
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--or);pointer-events:none;z-index:60;translate:-50% -50%;transition:width .2s,height .2s,opacity .2s;opacity:0;mix-blend-mode:multiply}
+.cur.big{width:56px;height:56px;opacity:.35}
+@media(hover:none),(pointer:coarse){.cur,.peek{display:none}}
+
+@media(max-width:980px){
+.hero{grid-template-columns:minmax(0,1fr);min-height:auto}.hero-r{aspect-ratio:4/5;max-height:80svh}
+.head,.lab-grid,.rl,.ccols{grid-template-columns:minmax(0,1fr)}.rl.rv .rt{order:0}
+.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.num:nth-child(2){border-right:0}.num:nth-child(3){padding-left:0}.num:nth-child(n+3){border-top:1px solid var(--line)}
+.recg{grid-template-columns:minmax(0,1fr)}.tv{grid-column:auto}
+.links{display:none}.stage{aspect-ratio:auto;min-height:380px}
+}
+@media(max-width:640px){
+.row button{grid-template-columns:72px minmax(0,1fr) 44px;gap:14px;padding:18px 0}
+.row .th{display:block;width:72px;height:72px;border-radius:12px;overflow:hidden;grid-row:span 2}.row .th img{width:100%;height:100%;object-fit:cover}
+.row .c{grid-column:2}.row .y{display:none}.row .go{grid-column:3;grid-row:1/span 2}
+.row button:hover{padding-left:0}
+.cgrid .ph,.cgrid .ph.w{grid-column:span 6}
+.rp{grid-template-columns:1fr 1fr}.rp .big{grid-column:span 2}
+.btn{width:100%}.ncta{width:auto}.hero .cta{flex-direction:column}
+#lb img{inset:56px 10px 76px;max-width:calc(100% - 20px)}.lbn{top:auto;bottom:12px;translate:none}
+.mail{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div class="peek" id="peek" aria-hidden="true"><img id="peekImg" alt=""></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="mark" href="#top"><i></i>Oussama Manai</a>
+  <div class="links">
+    <a href="#work">Work</a><a href="#field">Field</a><a href="#lab">3D lab</a><a href="#roles">Roles</a><a href="#recognition">Recognition</a><a href="#certificates">Certificates</a>
+  </div>
+  <a class="li" href="https://www.linkedin.com/in/oussama-manai-b3408836a/" target="_blank" rel="noopener" aria-label="Oussama Manai on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.6h2.6V18H7.1zM8.4 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.3 9.6h2.5v1.2c.4-.7 1.2-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18H17v-4c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V18h-2.6z"/></svg></a>
+  <a class="btn o ncta" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-l">
+    <h1><span data-in="1">Oussama</span><span data-in="2">Manai<span class="o">.</span></span></h1>
+    <div>
+      <p class="role" data-in="3">Renewable energy engineer in the making, from wind data to hard hats.</p>
+      <div class="meta" data-in="4"><span class="pill">MedTech, Tunis</span><span class="pill">Former STEG wind intern</span><span class="pill o">Best Student Project 2024 and 2025</span></div>
+      <div class="cta" data-in="5"><a class="btn o" href="#work">See my work <span class="ar">&rarr;</span></a><button class="btn" type="button" data-cv>View my CV</button><a class="btn" href="https://www.linkedin.com/in/oussama-manai-b3408836a/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.6h2.6V18H7.1zM8.4 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.3 9.6h2.5v1.2c.4-.7 1.2-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18H17v-4c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V18h-2.6z"/></svg> LinkedIn</a></div>
+    </div>
+  </div>
+  <div class="hero-r" data-in>
+    <img src="img/hero.jpg" alt="Oussama Manai in a white hard hat and orange safety vest on a site visit" width="1000" height="1248">
+    <div class="stamp"><b>92.4 MW</b><span>Kchabta wind farm, modelled for green hydrogen at STEG</span></div>
+  </div>
+</header>
+
+<div class="ticker-wrap">
+<div class="ticker" id="ticker" aria-hidden="true"><div class="tk"><span>Wind energy</span><span>Green hydrogen</span><span>Biogas</span><span>Solar tracking</span><span>Drones</span><span>Game design</span><span>Team leadership</span><span>Python dashboards</span><span>Wind energy</span><span>Green hydrogen</span><span>Biogas</span><span>Solar tracking</span><span>Drones</span><span>Game design</span><span>Team leadership</span><span>Python dashboards</span></div></div>
+</div>
+
+<section class="band" aria-label="Key numbers"><div class="wrap">
+  <div class="nums">
+    <div class="num"><b><span data-count="70">70</span></b><span>AE-61 turbines in my wind-to-hydrogen model</span></div>
+    <div class="num"><b><span data-count="68">68</span></b><span>STEG daily reports used to calibrate the wind data</span></div>
+    <div class="num"><b class="sm">4.2<em>/</em>4.5<small>€/kg</small></b><span>the green hydrogen cost range I estimated</span></div>
+    <div class="num"><b><span data-count="2">2</span><em>&times;</em></b><span>Best Student Project Award, 2024 and 2025</span></div>
+  </div>
+</div></section>
+
+<section class="band index" id="work"><div class="wrap">
+  <div class="head">
+    <h2>Selected work</h2>
+    <p class="lead">Seven projects from the internship, the classroom and the lab. Open any row for the full case study.</p>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects">
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="energy">Energy</button>
+    <button class="chip" aria-pressed="false" data-f="build">Built</button>
+    <button class="chip" aria-pressed="false" data-f="comm">Communication</button>
+  </div>
+  <ul class="rows" id="rows"></ul>
+</div></section>
+
+<section class="band" id="field"><div class="wrap">
+  <div class="head">
+    <h2>In the field</h2>
+    <p class="lead">Inside the towers at Kchabta, across the Radès combined cycle plant and down the BAKO assembly line. Scroll sideways, tap to enlarge.</p>
+  </div>
+  <div class="reel-tabs" id="reelTabs" role="group" aria-label="Choose a site">
+    <button class="chip" aria-pressed="true" data-r="steg">STEG internship</button>
+    <button class="chip" aria-pressed="false" data-r="rades">Radès plant visit</button>
+    <button class="chip" aria-pressed="false" data-r="bako">BAKO visit</button>
+  </div>
+  <div class="chapter" id="chapter"></div>
+</div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Site photos, scroll sideways"></div>
+  <div class="wrap reel-ctl"><button class="rbtn" id="rPrev" aria-label="Previous photos">&larr;</button><button class="rbtn" id="rNext" aria-label="Next photos">&rarr;</button></div>
+</section>
+
+<section class="band lab" id="lab"><div class="wrap">
+  <div class="head">
+    <h2>3D lab</h2>
+    <p class="lead">Three of my projects as working models. Drag to turn, scroll to zoom, tap a label to read what each part does.</p>
+  </div>
+  <div class="filters" role="tablist" aria-label="Choose a 3D model" id="labTabs">
+    <button class="chip" role="tab" aria-selected="true" aria-pressed="true" data-scene="ram">Hydraulic ram pump</button>
+    <button class="chip" role="tab" aria-selected="false" aria-pressed="false" data-scene="bio">Olive mill wastewater to energy</button>
+    <button class="chip" role="tab" aria-selected="false" aria-pressed="false" data-scene="sun">Sun-tracking PV</button>
+  </div>
+  <div class="lab-grid">
+    <div class="stage" id="stage">
+      <canvas id="lab3d" aria-label="Interactive 3D model" role="img"></canvas>
+      <div class="tags" id="labTags"></div>
+      <div class="stage-ctl"><button class="sbtn" id="labFlow" aria-pressed="false">Pause flow</button><button class="sbtn" id="labReset">Reset view</button></div>
+      <p class="stage-fallback" id="labFallback" hidden>The 3D view needs WebGL, which this browser has turned off.</p>
+    </div>
+    <aside class="lab-info" id="labInfo" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="band" id="roles"><div class="wrap">
+  <div class="head">
+    <h2>People I've worked with</h2>
+    <p class="lead">Coordination, teaching and leadership: the work that taught me to run a room as well as a model.</p>
+  </div>
+  <div class="roles">
+    <article class="rl">
+      <div class="rt">
+        <span class="pill o">Jun 2023 to Aug 2025</span>
+        <h3>Assistant Coordinator</h3>
+        <p class="org">MBS, Hammam Chott</p>
+        <p>The link between families, teachers and students at a private school: admissions and registration, parent calls and meetings, teachers' schedules and the summer and fall timetables.</p>
+        <ul><li>Student admissions and enrollment</li><li>Teachers' schedules and class timetables</li><li>Parent meetings and front desk</li></ul>
+      </div>
+      <div class="rp">
+        <figure class="ph big"><img src="img/mbs-crowd.jpg" alt="A full outdoor audience at an MBS evening career talk" loading="lazy"></figure>
+        <figure class="ph"><img src="img/mbs-office.jpg" alt="Oussama at his desk in the MBS office" loading="lazy"></figure>
+        <figure class="ph"><img src="img/mbs-desk.jpg" alt="The MBS reception desk with course sheets ready" loading="lazy"></figure>
+        <figure class="ph wide"><img src="img/mbs-team.jpg" alt="Oussama with a colleague at an MBS event" loading="lazy"></figure>
+      </div>
+    </article>
+    <article class="rl rv">
+      <div class="rt">
+        <span class="pill">Summer bootcamp</span>
+        <h3>Teaching Assistant</h3>
+        <p class="org">LCI, South Mediterranean University</p>
+        <p>Supporting the teachers of a summer bootcamp for young learners: story time on the mat, reading and colouring sheets, cartoon time and painting workshops whose giraffes, zebras and lions ended up on the wall.</p>
+        <ul><li>Classroom support for the lead teachers</li><li>Reading, colouring and painting workshops</li><li>Keeping a room of young learners engaged</li></ul>
+      </div>
+      <div class="rp">
+        <figure class="ph big"><img src="img/lci-group.jpg" alt="The LCI bootcamp group in front of their animal paintings" loading="lazy"></figure>
+        <figure class="ph"><img src="img/lci-26e24896.jpg" alt="Story time on the mat at the LCI bootcamp" loading="lazy"></figure>
+        <figure class="ph"><video src="img/lci-clip.mp4" muted loop playsinline autoplay aria-label="LCI learners watching a cartoon in class"></video></figure>
+        <figure class="ph"><img src="img/lci-d2d17cfd.jpg" alt="Learners at their desks during an LCI class" loading="lazy"></figure>
+        <figure class="ph"><img src="img/lci-68a45db3.jpg" alt="The LCI group in a circle for an activity" loading="lazy"></figure>
+        <figure class="ph"><img src="img/lci-e6d4b76b.jpg" alt="Learners seated for a group session at LCI" loading="lazy"></figure>
+      </div>
+    </article>
+    <article class="rl">
+      <div class="rt">
+        <span class="pill o">Oct 2023 to present</span>
+        <h3>HR and Membership Officer, Secretary</h3>
+        <p class="org">Lions Club SMU Nation</p>
+        <p>HR and Membership Officer since Feb 2025, Secretary since Oct 2024, member since Oct 2023: recruitment and onboarding, engagement and retention, training days, meeting minutes and the logistics behind every event. Before that, founding president of Visualize Club Boumhal X from May 2020 to Aug 2022, which ran "Lella Horra 1" and the campaign "Graceful, Shall Be All Women!".</p>
+        <ul><li>Recruitment, onboarding and retention</li><li>Training sessions and team-building</li><li>Event logistics and club records</li></ul>
+      </div>
+      <div class="rp">
+        <figure class="ph big"><img src="img/lions-pin.jpg" alt="Oussama receiving his Lions Club pin at the SMU induction ceremony" loading="lazy"></figure>
+        <figure class="ph"><img src="img/lions-trophy.jpg" alt="Lions Club SMU Nation members with the club trophy" loading="lazy"></figure>
+        <figure class="ph"><img src="img/lions-drive.jpg" alt="Lions Club SMU Nation volunteers at a food collection" loading="lazy"></figure>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band rec" id="recognition"><div class="wrap">
+  <div class="head">
+    <h2>Recognition and practice</h2>
+    <p class="lead">Awards, interview practice, a podcast and three working languages.</p>
+  </div>
+  <div class="recg">
+    <article class="rc"><b>2024</b><span class="when">Sep 2023 to May 2024, awarded May 2024</span><h3>Best Student Project</h3><p>Ouroboros, a 2D fantasy RPG built in Pygame by a team of five in under five months.</p></article>
+    <article class="rc"><b>2025</b><span class="when">Sep 2024 to May 2025</span><h3>Best Student Project</h3><p>A sun-tracking photovoltaic system, my sophomore ISS project.</p></article>
+    <article class="rc"><b>SMU</b><h3>Mock interview</h3><p>A full mock interview with Prof. Rochelle Dillavou Mezrigui and Prof. Hind Houas, rehearsing for engineering internship interviews.</p></article>
+    <div class="tv"><video src="img/tune-clip.mp4" poster="img/tune-2.jpg" controls playsinline preload="metadata" aria-label="Clip from TUNE-isia Episode 1"></video></div>
+    <article class="rc"><b>3</b><h3>Working languages</h3>
+      <div class="langs">
+        <div class="lg"><div>Arabic <small>Native</small></div><div class="bar"><i data-w="100"></i></div></div>
+        <div class="lg"><div>French <small>Full professional proficiency</small></div><div class="bar"><i data-w="92"></i></div></div>
+        <div class="lg"><div>English <small>Full professional proficiency</small></div><div class="bar"><i data-w="90"></i></div></div>
+      </div></article>
+  </div>
+</div></section>
+
+<section class="band" id="certificates"><div class="wrap">
+  <div class="head">
+    <h2>Certificates</h2>
+    <p class="lead">Twelve certificates from 2020 to 2024, from Java and university study skills to public speaking, leadership and civic work.</p>
+  </div>
+  <div class="filters" id="certF" role="group" aria-label="Filter certificates">
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="tech">Academic and technical</button>
+    <button class="chip" aria-pressed="false" data-f="lead">Leadership</button>
+    <button class="chip" aria-pressed="false" data-f="soft">Soft skills</button>
+    <button class="chip" aria-pressed="false" data-f="civic">Civic engagement</button>
+  </div>
+  <p class="ccount" id="certCount" aria-live="polite"></p>
+  <ol class="certs" id="certs"></ol>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build<br>clean energy.</h2>
+  <p class="lead">Looking for an engineering internship in wind, solar, hydrogen or bioenergy. Based in Ez-Zahra, Ben Arous, Tunisia.</p>
+  <div class="cta-row">
+    <div class="mail"><span id="em">oussama.manai@medtech.tn</span><button id="copy" type="button">Copy</button></div>
+    <a class="btn" href="https://www.linkedin.com/in/oussama-manai-b3408836a/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.6h2.6V18H7.1zM8.4 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.3 9.6h2.5v1.2c.4-.7 1.2-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18H17v-4c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V18h-2.6z"/></svg> LinkedIn</a>
+    <button class="btn" type="button" data-cv>View my CV</button>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Oussama Manai · <a href="https://www.linkedin.com/in/oussama-manai-b3408836a/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+
+<dialog id="case" aria-label="Case study">
+  <div class="cbar"><span class="sp" id="cPos"></span><button class="ibtn" id="cPrev" aria-label="Previous project">&larr;</button><button class="ibtn" id="cNext" aria-label="Next project">&rarr;</button><button class="ibtn" id="cClose">Close</button></div>
+  <div class="cbody" id="cBody"></div>
+</dialog>
+<dialog id="cv" aria-label="Oussama Manai CV"><div class="cvbar"><b>CV, Oussama Manai</b><button class="ibtn" id="cvClose">Close</button></div><img src="img/cv-1.jpg" alt="Oussama Manai's CV: profile, education, experience, leadership and skills"></dialog>
+<dialog id="lb" aria-label="Photo viewer"><button class="lbx" id="lbClose" aria-label="Close">&times;</button><button class="lbn prev" id="lbPrev" aria-label="Previous photo">&#8249;</button><img id="lbImg" alt=""><button class="lbn next" id="lbNext" aria-label="Next photo">&#8250;</button><p class="lbcap" id="lbCap"></p></dialog>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- projects ---------- */
+const P=[
+ {id:'steg',cat:'energy',t:'Kchabta wind to green hydrogen',c:'STEG engineering internship',y:'Jun 2026 to Aug 2026',img:'kchabta.jpg',
+  lede:'Can the wind at Kchabta make green hydrogen at a competitive price? Two months at STEG in Tunis and Bizerte to find out.',
+  facts:[['92.4 MW','70 AE-61 turbines'],['68','daily STEG reports for calibration'],['4.2 to 4.5 €/kg','estimated LCOH'],['4','site visits']],
+  did:['Calibrated hourly ERA5 wind data against 68 STEG daily production reports','Simulated PEM electrolyzer sizing scenarios on the real wind profile','Estimated a levelised cost of hydrogen of 4.2 to 4.5 €/kg','Delivered an interactive Python dashboard, the internship report and a presentation to my supervisor'],
+  tools:['Python','ERA5 reanalysis','PEM electrolysis','LCOH costing','Dashboards'],
+  pics:[['in-desk.jpg','The model running on a laptop at the STEG office','w'],['in-door.jpg','View over the wind farm from an open turbine door'],['in-nacelle.jpg','AE-61 nacelle diagram','f c'],['in-lift.jpg','The service lift inside a turbine tower'],['in-plate.jpg','The Elinsa nameplate of an AE-61 turbine'],['in-cabinet.jpg','Control cabinet at the base of a turbine'],['in-hills.jpg','Kchabta turbines on the ridge above the coast','f']]},
+ {id:'ouro',cat:'build',aw:'Award 2024',t:'Ouroboros',c:'2D fantasy RPG, freshman ISS project',y:'Sep 2023 to May 2024',img:'ouro-art.jpg',
+  lede:'A pixel-art RPG where the player fights through three levels to save a cursed sister and defeat the Demon Lord. Best Student Project Award, May 2024.',
+  facts:[['5','students on the team'],['3','playable levels'],['<5','months, first lesson to demo day']],
+  did:['Two months learning Pygame and shaping the story','One month on the engine and pixel-art assets','Under two months building the levels, soundtrack and key scenes','Supervised by Prof. Nesrine Wagah'],
+  tools:['Pygame','VS Code','Aseprite','Photoshop','GitHub'],
+  pics:[['VIDEO:ouro-play.mp4','Ouroboros gameplay at the project fair'],['ouro-art.jpg','Ouroboros screens: forest level, title menu, story frames and desert boss','w'],['ouro-demo.jpg','A visitor playing Ouroboros at the fair'],['award-solo.jpg','Oussama with his Best Student Project certificate'],['ouro-team.jpg','The Ouroboros team with their certificates']]},
+ {id:'sun',cat:'energy',aw:'Award 2025',t:'Sun-tracking PV system',c:'Sophomore ISS project',y:'Sep 2024 to May 2025',img:'r-sun.jpg',
+  lede:'A photovoltaic panel that follows the sun through the day to capture more energy than a fixed one. Best Student Project Award for the second year running.',
+  facts:[['2025','Best Student Project Award'],['2','years running']],
+  did:['A panel that tracks the sun from sunrise to sunset instead of sitting at a fixed angle','Light sensing and motor control keep it facing the sun','Won the Best Student Project Award 2025'],
+  tools:['Photovoltaics','Solar tracking','Sensors and motors'],lab:'sun',pics:[['r-sun.jpg','3D model of the sun-tracking PV system','f']]},
+ {id:'drone',cat:'build',t:'Dronegy energy drone',c:'Junior ISS project',y:'Sep 2025 to May 2026',img:'drone-frame.jpg',
+  lede:'A palm-sized ESP32 quadrotor with a front camera angled to cover solar panels during low, level flight. Built with Mohamed Rayen Krima and Youssef Grich.',
+  facts:[['160 mm','X-frame, motor to motor'],['4','8520 coreless motors, 1S LiPo'],['ESP32','flight controller, MPU6050, ESP32-CAM']],
+  did:['Symmetrical X-frame with the battery at the centre of mass','3D-printed frame with a bolted electronics plate and two DRV8833 drivers','Live Wi-Fi dashboard: battery, attitude, PID correction and a wind estimate'],
+  tools:['ESP32','MPU6050','3D printing','PID control','Web dashboard'],
+  pics:[['drone-dash.jpg','Dronegy supervision dashboard','w'],['drone-frame.jpg','The 3D-printed Dronegy X-frame'],['drone-sketch.jpg','Dronegy concept sheet with views and specifications','f c']]},
+ {id:'ram',cat:'energy',t:'Hydraulic ram pump',c:'ME320 Fluid Mechanics',y:'Sep 2026 to Dec 2026',img:'r-ram.jpg',
+  lede:'A pump that lifts part of a flow higher than its source using only the water hammer, no motor and no electricity.',
+  facts:[['ME320','Fluid Mechanics, fall 2026'],['0','motors or electricity needed']],
+  did:['Set out the assumptions, boundary and initial conditions','Wrote the governing and constitutive equations of the cycle','Prototype planned as the next step'],
+  tools:['Fluid mechanics','Water hammer','Modelling'],lab:'ram',pics:[['r-ram.jpg','3D model of the hydraulic ram pump','f']]},
+ {id:'bio',cat:'energy',t:'Olive mill wastewater to energy',c:'Biomass and Bioenergy case study',y:'Sep 2026 to Dec 2026',img:'r-bio.jpg',
+  lede:'Replacing a three-phase olive mill’s fossil fuel with its own margines, in a five-person case study.',
+  facts:[['5','students on the team'],['1','field visit, Toukabeur, Béja']],
+  did:['Feedstock: margines from a three-phase mill','Mesophilic anaerobic digestion to biogas','Biogas cleaning and upgrading, then CHP','Electricity fed to the grid for a nearby residential area'],
+  tools:['Anaerobic digestion','Biogas upgrading','CHP'],lab:'bio',pics:[['r-bio.jpg','3D model of the olive mill wastewater to energy plant','f']]},
+ {id:'tune',cat:'comm',t:'TUNE-isia podcast',c:'COM307 Technical Communication',y:'Sep 2026 to Dec 2026',img:'tune-8.jpg',
+  lede:'Episode 1, “Glow With the Flow”: the bioluminescent microalgae lighting up the coast at Hammam-Lif.',
+  facts:[['4','hosts'],['2','expert guests']],
+  did:['Wrote and recorded the episode in studio with three classmates','Co-hosted, opening on the glowing Hammam-Lif video that went viral in June','Guests: Dr. Houda Nsir on chemistry, Mr. Walid Ben Haj Othmen on physics'],
+  tools:['Scriptwriting','Hosting','Science communication'],
+  pics:[['VIDEO:tune-clip.mp4','Clip from TUNE-isia Episode 1','f'],['tune-2.jpg','The four hosts at the studio table'],['tune-14.jpg','Oussama co-hosting'],['tune-8.jpg','Oussama on the TUNE-isia set']]},
+];
+const rows=document.getElementById('rows');
+rows.innerHTML=P.map((p,i)=>`<li class="row" data-cat="${p.cat}"><button type="button" data-i="${i}" data-img="img/${p.img}">
+  <span class="th"><img src="img/${p.img}" alt="" loading="lazy"></span>
+  <span class="t">${esc(p.t)}${p.aw?`<span class="aw">${esc(p.aw)}</span>`:''}</span>
+  <span class="c">${esc(p.c)}</span><span class="y">${p.y}</span><span class="go" aria-hidden="true">&rarr;</span></button></li>`).join('');
+const F=document.getElementById('filters');
+F.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;F.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  rows.querySelectorAll('.row').forEach(r=>r.hidden=!(b.dataset.f=='all'||r.dataset.cat==b.dataset.f));});
+
+/* hover peek */
+const peek=document.getElementById('peek'),pImg=document.getElementById('peekImg');let px=0,py=0,tx=0,ty=0,pr;
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+  rows.addEventListener('pointerover',e=>{const b=e.target.closest('button[data-img]');if(!b)return;pImg.src=b.dataset.img;peek.classList.add('on')});
+  rows.addEventListener('pointerleave',()=>peek.classList.remove('on'));
+  rows.addEventListener('pointermove',e=>{tx=e.clientX+24;ty=e.clientY-110;if(!pr)loop()});
+  function loop(){px+=(tx-px)*.18;py+=(ty-py)*.18;peek.style.transform=`translate(${px}px,${py}px)`;pr=Math.abs(tx-px)+Math.abs(ty-py)>.5?requestAnimationFrame(loop):0}
+}
+
+/* case overlay */
+const cd=document.getElementById('case'),cb=document.getElementById('cBody');let ci=0;
+function media(s){const [src,alt,cls]=s;if(src.startsWith('VIDEO:'))return `<figure class="ph ${cls||''}" style="cursor:default"><video src="img/${src.slice(6)}" ${src.includes('tune')?'controls preload="metadata" poster="img/tune-2.jpg"':'muted loop autoplay playsinline'} aria-label="${esc(alt)}"></video></figure>`;
+  return `<figure class="ph ${cls||''}"><img src="img/${src}" alt="${esc(alt)}" loading="lazy"></figure>`}
+function openCase(i){ci=(i+P.length)%P.length;const p=P[ci];
+  document.getElementById('cPos').textContent=`${p.c} · ${p.y}`;
+  cb.innerHTML=`<span class="pill o">${esc(p.y)}</span> ${p.aw?`<span class="pill">${esc(p.aw)}</span>`:''}<h2>${esc(p.t)}</h2><p class="lead">${esc(p.lede)}</p>
+  <div class="cfacts">${p.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+  <div class="ccols"><div><h3>What I did</h3><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+  <div><h3>Tools and methods</h3><p>${p.tools.map(esc).join(', ')}</p>${p.lab?`<button class="btn o" type="button" data-lab="${p.lab}" style="margin-top:10px">Open the 3D model <span class="ar">&rarr;</span></button>`:''}</div></div>
+  ${p.pics.length?`<div class="cgrid">${p.pics.map(media).join('')}</div>`:''}`;
+  if(!cd.open)cd.showModal();cd.scrollTop=0;
+  if(reduce)cd.querySelectorAll('video[autoplay]').forEach(v=>v.pause());}
+rows.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openCase(+b.dataset.i)});
+document.getElementById('cPrev').onclick=()=>openCase(ci-1);
+document.getElementById('cNext').onclick=()=>openCase(ci+1);
+document.getElementById('cClose').onclick=()=>cd.close();
+cd.addEventListener('click',e=>{if(e.target===cd)cd.close();const l=e.target.closest('[data-lab]');if(l){cd.close();window.openScene&&window.openScene(l.dataset.lab);document.getElementById('lab').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+cd.addEventListener('close',()=>cd.querySelectorAll('video').forEach(v=>v.pause()));
+
+/* field reel */
+const R={steg:{h:'STEG wind internship',p:'Kchabta and Metline wind farms near Bizerte, and the Le Kram floating PV site.',ph:[['in-hills.jpg','Kchabta turbines on the ridge above the coast'],['in-door.jpg','View over the wind farm from an open turbine door'],['in-ladder.jpg','The ladder climbing inside a turbine tower'],['in-lift.jpg','The service lift inside a turbine tower'],['in-cabinet.jpg','Control cabinet at the base of a turbine'],['in-plate.jpg','The Elinsa nameplate of an AE-61'],['in-drawings.jpg','Technical drawings on the office wall'],['steg-fire.jpg','Fire extinguisher training'],['steg-aid.jpg','First-aid drill in a STEG equipment room'],['in-sea.jpg','Turbines between the hills and the sea'],['in-pair.jpg','Two turbines on the ridge'],['in-kram.jpg','The Le Kram floating PV site'],['steg-turbine.jpg','A STEG turbine from below']]},
+ rades:{h:'Radès combined cycle power plant',p:'Gas turbines, heat recovery steam generators, a steam turbine rotor opened for maintenance and the water treatment hall.',ph:[['steg-rades.jpg','The Radès plant with its stacks and substation'],['rades-stack.jpg','A heat recovery steam generator and stack'],['steg-rotor.jpg','A steam turbine rotor out for maintenance'],['rades-water.jpg','The water treatment hall'],['rades-sun.jpg','The combined cycle units in the morning sun']]},
+ bako:{h:'BAKO electric vehicles',p:'From welded chassis on the jig to finished electric city cars on the assembly line.',ph:[['bako-me.jpg','Oussama beside a BAKO car, in front of the Tunisian flag'],['bako-weld.jpg','Chassis welding jigs'],['bako-chassis.jpg','A bare chassis with its battery tray'],['bako-line.jpg','Cars on the assembly line'],['bako-team.jpg','Students with a BAKO engineer on the line']]}};
+const reel=document.getElementById('reel'),ch=document.getElementById('chapter'),RT=document.getElementById('reelTabs');
+function setReel(k){const r=R[k];ch.innerHTML=`<h3>${esc(r.h)}</h3><p>${esc(r.p)}</p>`;
+  reel.innerHTML=r.ph.map(([s,a])=>`<figure class="ph"><img src="img/${s}" alt="${esc(a)}" loading="lazy"></figure>`).join('');reel.scrollLeft=0;
+  RT.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===k));}
+RT.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)setReel(b.dataset.r)});
+setReel('steg');
+const step=d=>reel.scrollBy({left:d*reel.clientWidth*.7,behavior:reduce?'auto':'smooth'});
+document.getElementById('rPrev').onclick=()=>step(-1);document.getElementById('rNext').onclick=()=>step(1);
+reel.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();step(1)}if(e.key=='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* lightbox */
+const lb=document.getElementById('lb'),lbI=document.getElementById('lbImg'),lbC=document.getElementById('lbCap');let L=[],li=0;
+function lbShow(i){li=(i+L.length)%L.length;lbI.src=L[li].currentSrc||L[li].src;lbI.alt=L[li].alt;lbC.textContent=L[li].alt}
+document.addEventListener('click',e=>{const f=e.target.closest('.ph');if(!f||f.closest('#lab'))return;const im=f.querySelector('img');if(!im)return;
+  const scope=f.closest('dialog,section')||document;L=[...scope.querySelectorAll('.ph img')];lbShow(L.indexOf(im));lb.showModal()});
+document.getElementById('lbClose').onclick=()=>lb.close();
+document.getElementById('lbPrev').onclick=()=>lbShow(li-1);document.getElementById('lbNext').onclick=()=>lbShow(li+1);
+lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')lbShow(li-1);if(e.key=='ArrowRight')lbShow(li+1)});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+new MutationObserver(()=>document.querySelectorAll('.ph:not([tabindex])').forEach(f=>{const im=f.querySelector('img');if(!im||f.closest('#lab'))return;f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Enlarge photo: '+im.alt);f.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();im.click()}})})).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll('.ph').forEach(f=>{const im=f.querySelector('img');if(!im)return;f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Enlarge photo: '+im.alt);f.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();im.click()}})});
+
+
+/* certificates */
+const C=[
+ ['May','2024','Certificate of the Best Student Project','South Mediterranean University','Ez-Zahra, Ben Arous','tech',''],
+ ['May','2024','Certificate of Membership','Lions Club International','Hammamet, Nabeul','lead',''],
+ ['May','2024','Certificate of Participation, Tunisian Lions Clubs Seminar, 4th edition','Tunisian Lions Clubs Seminar','Hammamet, Nabeul','lead',''],
+ ['May','2024','Certificate of Appreciation','The National Anti-Corruption Authority','Tunis','civic','Training workshop on "Child Parliamentarians against Corruption" in the field of good governance and anti-corruption.'],
+ ['Mar','2024','Object-Oriented Programmer with Java','Coursera Guided Projects','Online','tech',''],
+ ['Mar','2024','Study Skills for University Success','University of California, Irvine','Coursera','tech',''],
+ ['Aug','2021','Best Member of the Year','Visualize Club Boumhal X','Boumhal, Ben Arous','lead',''],
+ ['Mar','2021','Certificate in Public Speaking','Visualize Club Ariana','Ariana','soft','Trained by the speaker and actor Hamdi Hadda.'],
+ ['Mar','2021','Certificate in Body Language','Visualize Club Boumhal X','Boumhal, Ben Arous','soft',''],
+ ['Mar','2021','Certificate in Stress and Time Management','The Training and Consulting Company LeCoach','Tunis','soft',''],
+ ['Mar','2021','Certificate of Appreciation, Launch Conference of the VIE Concept','VIE','ALECSO, Tunis','civic','Took part in conveying the voices and requests of children, presenting interventions on specific topics.'],
+ ['Aug','2020','Training in Female Leadership, Soft Skills and Digital Security','Children’s Rights Observatory of Tunisia','ALECSO, Tunis','civic','Empowering women for leadership roles in the MENA region: Tunisia, Morocco and Jordan.'],
+];
+const CT={tech:'Academic and technical',lead:'Leadership',soft:'Soft skills',civic:'Civic engagement'};
+const certs=document.getElementById('certs'),cF=document.getElementById('certF'),cC=document.getElementById('certCount');
+certs.innerHTML=C.map(c=>`<li class="cert" data-cat="${c[5]}"><div class="d"><b>${c[1]}</b>${c[0]}</div><div><h3>${esc(c[2])}</h3><p class="is">${esc(c[3])}</p><p class="pl">${esc(c[4])}</p>${c[6]?`<p class="nt">${esc(c[6])}</p>`:''}<span class="tg">${CT[c[5]]}</span></div></li>`).join('');
+function cCount(f){const n=certs.querySelectorAll('.cert:not([hidden])').length;cC.textContent=f=='all'?`Showing all ${C.length} certificates`:`Showing ${n} of ${C.length}: ${CT[f]}`}
+cF.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;cF.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  certs.querySelectorAll('.cert').forEach(li=>li.hidden=!(f=='all'||li.dataset.cat==f));cCount(f)});
+cCount('all');
+/* cv */
+const cv=document.getElementById('cv');document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>cv.showModal());
+document.getElementById('cvClose').onclick=()=>cv.close();cv.addEventListener('click',e=>{if(e.target===cv)cv.close()});
+
+/* counters and bars */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+  if(el.dataset.count){const n=+el.dataset.count;if(reduce){el.textContent=n;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  if(el.dataset.w)el.style.width=el.dataset.w+'%';}),{threshold:.5});
+document.querySelectorAll('[data-count],[data-w]').forEach(el=>io.observe(el));
+
+/* nav state */
+const nav=document.getElementById('nav'),links=[...document.querySelectorAll('.links a')];
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+
+/* ticker pause, videos under reduced motion */
+const tk=document.getElementById('ticker');
+const tb=document.createElement('button');tb.className='tk-btn';tb.type='button';tb.textContent='Pause';tb.setAttribute('aria-label','Pause the moving banner');
+tk.parentNode.appendChild(tb);tb.style.top='100%';
+tb.onclick=()=>{const p=tk.classList.toggle('paused');tb.textContent=p?'Play':'Pause'};
+if(reduce){tk.classList.add('paused');tb.hidden=true;document.querySelectorAll('video[autoplay]').forEach(v=>{v.pause();v.removeAttribute('autoplay')})}
+
+/* cursor dot */
+const cur=document.getElementById('cur');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+  addEventListener('pointermove',e=>{cur.style.opacity=1;cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+  document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.ph,.row')));}
+
+/* copy */
+const cp=document.getElementById('copy');
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('em').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select it'}setTimeout(()=>cp.textContent='Copy',2000)};
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="lab3d.js"></script>
+</body>
+</html>
